@@ -1,0 +1,15 @@
+services:
+  arena-sports:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      DB_PATH: /data/arena.sqlite
+      ADMIN_EMAIL: admin@arenasports.local
+      ADMIN_PASSWORD: troque-esta-senha
+    volumes:
+      - arena_data:/data
+    restart: unless-stopped
+
+volumes:
+  arena_data:
